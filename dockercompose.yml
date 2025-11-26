@@ -1,0 +1,21 @@
+version: '3.8'
+services:
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: copytrader
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+  api:
+    build: .
+    depends_on:
+      - db
+    environment:
+      DATABASE_DSN: postgres://postgres:password@db:5432/copytrader?sslmode=disable
+    ports:
+      - "8080:8080"
+volumes:
+  db-data:
